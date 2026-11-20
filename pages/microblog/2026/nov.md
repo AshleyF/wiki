@@ -98,4 +98,23 @@ I have 1200 subscribers and 3050 watch hours on my channel. I need 4000 by Febru
 
 ## 17 NOV 2026 Tue - Gig Harbor
 
-We drove to Gig Harbor today. The funeral is tomorrow.
+We drove to Gig Harbor today. The funeral is tomorrow. I spent several hours in the evening working on a nice [web-based simulator of the watch app with problem examples](https://ashleyf.github.io/retrocalc-wear/).
+
+## 18 NOV 2026 Wed - Funeral
+
+It was a nice service. I didn't know most of the people there. The photo slideshow was very touching. Tons of pictures of him with family, holding kids, playing with kids and friends. I don't think you could find as many photos of me like that. He was a real family man and loved by his sister and had lots of friends. Super sad that he simply didn't wake up one morning at 30 years old.
+
+Near the end of the ceremony, while they were playing one last song, Candi went to take a photo (it was open casket) descretely from her seat without even holding her phone up (in her lap). A little verbal exchange happened between her and Trevor's wife and then the mother jumped in and physically assulted Candi by poking her and telling her it was "unethical." Candi didn't back down and told her to shut up. Then Candi's daughter (Stacy) stood up and said, "We're not doing this here!" This was all in the front row. Everyone behind just watched quietly. Someone said, "Wow." That was it. I cannot imagine that happening the other way around. Imagine that Trevor's wife had died and Candi had the nerve to tell her mother that it was unethical for her to take a photo of her own daughter. I think the wife's parents paid for the event and sort of acted like they ran the show. But it felt like this was more about Candi's side of the family. The wife's parents were there, but otherwise everyone was from Trevor's side. There will be another event in New York for her side. So I don't get it at all. Another strange thing was the wife's dad standing up and announcing that he was going to make sure that the kids remember their dad. But then later he came up to Tracey and I, while holding the older son, and the wife came by and scolded him because we were standing in front of pictures of Trevor and she didn't want him to see them. What the fuck?! I think Candi is going to have a hard time seeing those grandkids now and I think Trevor will not be spoken of around them. Sad...
+
+## 19 NOV 2026 Thu - Look At Me
+
+I spent the morning getting visas for our Vietnam trip. What a pain in the neck! I also added an interative macro playback feature to the watch app. It's pretty cool. You can compute phi by iterating the Fibonacci numbers or you can do Newton's method for square roots (althought that's built in), etc. I released yet another version of the app.
+
+In the evening, we watched The Graduate. We had listened to Dustin Hoffman's book "Look At Me" on the drive to Gig Harbor and back.
+
+## 20 NOV 2026 Fri - Crashing
+
+The stock market is falling further than it did a couple of weeks ago. It's a slower fall, but at this point it's down further...
+
+
+

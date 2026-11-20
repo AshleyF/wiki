@@ -1,5 +1,9 @@
 # Movies
 
+## The Graduate (19 NOV 2026)
+
+I can hardly believe this was make in 1967. It must've been so "risque" back then with nudity and such. What a silly story, and unbelievable really. But entertaining. Funny too that Simon & Garfunkle made "Mrs. Robinson" for the movie more or less. I guess it was in progress, then adapted for the movie, and released just after. A classic movie that's made it's way into the culture now.
+
 ## The Cleaner (14 NOV 2026)
 
 Samual L. Jackson, Ed Harris, and Eva Mendes. Pretty good. A decent little murder mystery. Somewhat predictable though. We both guessed the killer early on.
