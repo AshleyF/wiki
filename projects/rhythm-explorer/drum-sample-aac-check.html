@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AAC drum playback check</title>
+<h1>AAC drum playback check</h1>
+<button id="listen" disabled>Listen to snare + pedal chick, then ride</button>
+<pre id="results" aria-live="polite">Checking decoded drum samples…</pre>
+<script type="module">
+  import { DrumSampleLibrary } from './drum-sample-kit.js';
+  import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
+  import { FIXED_DRUM_SAMPLE_KIT_IDS as KITS } from '../shared/drum-sample-orchestration.js';
+
+  const results = document.querySelector('#results');
+  const listen = document.querySelector('#listen');
+  const aac = new DrumSampleLibrary(DRUM_SAMPLE_CATALOG_URL, { random: () => 0 });
+  const wav = new DrumSampleLibrary(new URL('./assets/drums/library.json', import.meta.url), { random: () => 0 });
+  const ids = ['ludwig-black-beauty-snare-center', KITS.pedalHiHatChick, KITS.rideTip];
+  const rate = 48000;
+  const velocity = 82;
+  const beat = .25;
+  const ride = 1.25;
+
+  async function render(library) {
+    const context = new OfflineAudioContext(3, rate * 6, rate);
+    const mixer = context.createChannelMerger(3);
+    mixer.connect(context.destination);
+    await Promise.all(ids.map(async (kitId, i) => {
+      const kit = await library.getKit({ kitId });
+      await kit.prepare(context, [velocity]);
+      const track = context.createGain();
+      track.connect(mixer, 0, i);
+      if (!kit.schedule(context, { velocity, time: i === 2 ? ride : beat, destination: track })) {
+        throw new Error(`Couldn't schedule ${kitId}`);
+      }
+    }));
+    return context.startRendering();
+  }
+
+  function peakIndex(data, start) {
+    let peak = start;
+    for (let i = start + 1; i < start + .04 * rate; i++) {
+      if (Math.abs(data[i]) > Math.abs(data[peak])) peak = i;
+    }
+    if (Math.abs(data[peak]) < 1e-6) throw new Error('No attack in the expected window');
+    return peak;
+  }
+
+  function rms(data, from, to) {
+    const slice = data.subarray(from * rate, to * rate);
+    return Math.sqrt(slice.reduce((sum, value) => sum + value * value, 0) / slice.length);
+  }
+
+  try {
+    const first = await aac.getKit({ kitId: ids[0] });
+    const manifest = await first.loadManifest();
+    const header = await fetch(new URL(manifest.samples[0].file, first.manifestUrl), { method: 'HEAD' });
+    if (!header.ok || header.headers.get('Content-Type') !== 'audio/mp4') {
+      throw new Error(`Unexpected AAC content type: ${header.headers.get('Content-Type')}`);
+    }
+    const [compressed, baseline] = await Promise.all([render(aac), render(wav)]);
+    const attacks = [0, 1].map(channel => {
+      const peak = buffer => peakIndex(buffer.getChannelData(channel), beat * rate);
+      return { aac: peak(compressed), wav: peak(baseline) };
+    });
+    const ms = frames => (frames / rate * 1000).toFixed(2);
+    const attackShift = attacks.map(({ aac, wav }) => Number(ms(aac - wav)));
+    const rideLevels = buffer => [
+      rms(buffer.getChannelData(2), ride, ride + .10),
+      rms(buffer.getChannelData(2), ride + 1, ride + 1.5),
+      rms(buffer.getChannelData(2), ride + 2, ride + 2.5)
+    ];
+    const aacLevels = rideLevels(compressed);
+    const wavLevels = rideLevels(baseline);
+    const dbDifference = aacLevels.map((value, i) => 20 * Math.log10(value / wavLevels[i]));
+    const passed = attackShift.every(shift => Math.abs(shift) < 3)
+      && aacLevels[0] > aacLevels[1] && aacLevels[1] > aacLevels[2]
+      && dbDifference.every(db => Number.isFinite(db) && Math.abs(db) < 3);
+    results.textContent = [
+      passed ? 'PASS' : 'CHECK FAILED',
+      navigator.userAgent,
+      'Content-Type: audio/mp4',
+      `AAC vs WAV attack shifts (snare, pedal): ${attackShift.join(', ')} ms`,
+      `Snare-to-pedal peak spacing: AAC ${ms(attacks[1].aac - attacks[0].aac)} ms, WAV ${ms(attacks[1].wav - attacks[0].wav)} ms`,
+      `AAC vs WAV ride levels (attack, +1 s, +2 s): ${dbDifference.map(db => db.toFixed(2)).join(', ')} dB`
+    ].join('\n');
+    listen.disabled = false;
+    listen.addEventListener('click', async () => {
+      const context = new AudioContext();
+      await context.resume();
+      const mono = context.createBuffer(1, compressed.length, compressed.sampleRate);
+      const mix = mono.getChannelData(0);
+      for (let ch = 0; ch < compressed.numberOfChannels; ch++) {
+        const track = compressed.getChannelData(ch);
+        for (let i = 0; i < mix.length; i++) mix[i] += track[i] / 3;
+      }
+      const source = context.createBufferSource();
+      source.buffer = mono;
+      source.connect(context.destination);
+      source.onended = () => context.close();
+      source.start();
+    });
+  } catch (error) {
+    results.textContent = `FAIL: ${error.message}`;
+  }
+</script>
+</html>

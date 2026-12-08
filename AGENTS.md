@@ -196,6 +196,8 @@ VexFlow renders the score and the parsed event list drives playback and note hig
 
 ## Drum notation integration
 
+The wiki, Rhythm Explorer, and Triplet Vocabulary Trainer use `DRUM_SAMPLE_CATALOG_URL` from `projects/shared/drum-sample-catalog.js`. It points to the generated AAC-LC delivery tree at `projects/rhythm-explorer/assets/drums-aac/`. Copy the entire export as-is, including auditions. The older `assets/drums/` WAV tree is retained for comparison and rollback, not selected at runtime. Run `python3 scripts/serve-wiki.py` for local testing with the `audio/mp4` MIME type. The local `projects/rhythm-explorer/drum-sample-aac-check.html` fixture compares decoded attack timing and ride decay against the WAV baseline.
+
 Leaf sample manifests may optionally define `gain.low_velocity_expansion` with `reference_velocity` and a negative `minimum_gain_db`. Playback applies a linear-in-decibels ramp from that minimum at velocity 1 to unity at the reference velocity, with no change above it. Use this only for a kit whose recorded acoustic range is perceptually too narrow; the Evans practice pad uses it to separate ghost strokes from ordinary hits without changing the snare kits or MIDI velocities.
 
 Leaf manifests may also define `gain.playback_gain_db` for a fixed browser-audio gain correction when an entire captured articulation is consistently quieter or louder than the rest of the library. This gain is applied after the per-variant gain and low-velocity expansion, and never changes MIDI velocity. Prefer fixing capture levels when possible; use this field for a measured whole-kit mismatch while preserving the articulation's internal velocity differences.

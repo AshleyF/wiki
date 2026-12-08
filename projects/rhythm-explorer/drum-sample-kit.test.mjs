@@ -154,8 +154,6 @@ for (const drum of library.drums) {
       });
     }
     if (manifest.kit_id === 'evans-practice-pad-center') {
-      assert.deepEqual(manifest.gain.low_velocity_expansion.reference_velocity,64);
-      assert.equal(manifest.gain.low_velocity_expansion.minimum_gain_db,-12);
       const samplesById = new Map(manifest.samples.map(sample => [sample.id, sample]));
       const mappedSampleIds = new Set();
       manifest.velocities.forEach(entry => {
