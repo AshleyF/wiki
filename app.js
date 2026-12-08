@@ -7,6 +7,7 @@ import { boostedAudioOutput } from './projects/shared/audio-output.js?v=20260910
 import { renderInlineMarkdown } from './markdown-inline.js?v=20261001-balanced-links';
 import { renderMarkdownTable } from './markdown-table.js?v=20261020-1';
 import { highlightLisp } from './lisp-highlighter.js?v=20261007-lisp-1';
+import { DRUM_SAMPLE_CATALOG_URL } from './projects/shared/drum-sample-catalog.js';
 
 const content = document.querySelector('#content');
 const sidebar = document.querySelector('#sidebar');
@@ -42,9 +43,7 @@ const DRUM_MIDI_MIN_SWITCH_GAP_MS = 160;
 const DRUM_TRIPLET_SWING_PERCENT = 200 / 3;
 const DRUM_SWING_SNAP_THRESHOLD = 1.25;
 const DEFAULT_WIKI_SNARE_KIT_ID = 'ludwig-black-beauty-snare-center';
-const wikiDrumSampleLibrary = new DrumSampleLibrary(
-  new URL('./projects/rhythm-explorer/assets/drums/library.json', import.meta.url)
-);
+const wikiDrumSampleLibrary = new DrumSampleLibrary(DRUM_SAMPLE_CATALOG_URL);
 let wikiSnareKitId = DEFAULT_WIKI_SNARE_KIT_ID;
 let wikiSnareSampleKit = null;
 let wikiSnareSampleKitPromise = null;

@@ -153,7 +153,7 @@ export class DrumSampleLibrary {
     if (!this.libraryPromise) {
       // Discovery and leaf manifests are small and may be regenerated at the
       // same URL when timing analysis changes. Never reuse stale metadata;
-      // decoded WAVs still keep their separate in-memory/browser cache path.
+      // decoded samples still keep their separate in-memory/browser cache path.
       this.libraryPromise = fetch(this.libraryUrl, DRUM_MANIFEST_FETCH_OPTIONS)
         .then(response => {
           if (!response.ok) throw new Error(`Could not load drum sample library (${response.status}).`);

@@ -1,12 +1,16 @@
 # Movies
 
+## Tootsie (21 NOV 2026)
+
+Continuing our Dustin Hoffman kick. A pretty great movie, one of Tracey's favorites. It's yet another of these movies about acting. It's like software engineers making software for engineers. They love it. Actors love to make movies about acting. Hoffman did a great job.
+
 ## The Graduate (19 NOV 2026)
 
-I can hardly believe this was make in 1967. It must've been so "risque" back then with nudity and such. What a silly story, and unbelievable really. But entertaining. Funny too that Simon & Garfunkle made "Mrs. Robinson" for the movie more or less. I guess it was in progress, then adapted for the movie, and released just after. A classic movie that's made it's way into the culture now.
+I can hardly believe this was made in 1967. It must've been so "risque" back then with nudity and such. What a silly story, and unbelievable really. But entertaining. Funny too that Simon & Garfunkel made "Mrs. Robinson" for the movie more or less. I guess it was in progress, then adapted for the movie, and released just after. A classic movie that's made its way into the culture now.
 
 ## The Cleaner (14 NOV 2026)
 
-Samual L. Jackson, Ed Harris, and Eva Mendes. Pretty good. A decent little murder mystery. Somewhat predictable though. We both guessed the killer early on.
+Samuel L. Jackson, Ed Harris, and Eva Mendes. Pretty good. A decent little murder mystery. Somewhat predictable though. We both guessed the killer early on.
 
 ## Mutiny (07 NOV 2026)
 

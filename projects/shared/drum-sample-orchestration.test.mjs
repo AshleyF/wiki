@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { DRUM_SAMPLE_CATALOG_URL as libraryUrl } from './drum-sample-catalog.js';
 import {
   FIXED_DRUM_SAMPLE_KIT_IDS,
   alternatingClosedHiHatArticulation,
@@ -24,7 +25,6 @@ test('fixed acoustic drum kits use stable manifest IDs', () => {
 });
 
 test('every fixed acoustic kit ID is discoverable in the drum library', async () => {
-  const libraryUrl = new URL('../rhythm-explorer/assets/drums/library.json', import.meta.url);
   const library = JSON.parse(await readFile(libraryUrl, 'utf8'));
   const discoveredIds = new Set(
     library.drums.flatMap(drum => drum.articulations.map(articulation => articulation.kit_id))
@@ -46,8 +46,8 @@ test('successive closed hi-hat strokes alternate edge and tip', () => {
 
 test('pedal chick metadata keeps every attack aligned to its scheduled event', async () => {
   const manifestUrl = new URL(
-    '../rhythm-explorer/assets/drums/hi-hats/superior-drummer-current/pedal-chick/kit.json',
-    import.meta.url
+    'hi-hats/superior-drummer-current/pedal-chick/kit.json',
+    libraryUrl
   );
   const manifest = JSON.parse(await readFile(manifestUrl, 'utf8'));
 
@@ -60,12 +60,12 @@ test('pedal chick metadata keeps every attack aligned to its scheduled event', a
 
 test('exported open and pedal hi-hat kits include their measured playback gain', async () => {
   const openManifest = JSON.parse(await readFile(new URL(
-    '../rhythm-explorer/assets/drums/hi-hats/superior-drummer-current/open-tip/kit.json',
-    import.meta.url
+    'hi-hats/superior-drummer-current/open-tip/kit.json',
+    libraryUrl
   ), 'utf8'));
   const pedalManifest = JSON.parse(await readFile(new URL(
-    '../rhythm-explorer/assets/drums/hi-hats/superior-drummer-current/pedal-chick/kit.json',
-    import.meta.url
+    'hi-hats/superior-drummer-current/pedal-chick/kit.json',
+    libraryUrl
   ), 'utf8'));
 
   assert.equal(openManifest.gain.playback_gain_db, 20);

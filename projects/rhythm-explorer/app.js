@@ -1,5 +1,8 @@
 import { compileRhythmSource, serializeRhythmPattern } from './rhythm-language.js';
 import { boostedAudioOutput } from '../shared/audio-output.js?v=20260910-2';
+import { DrumSampleLibrary, velocityFromStrength } from './drum-sample-kit.js';
+import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
+import { FIXED_DRUM_SAMPLE_KIT_IDS as KITS, alternatingClosedHiHatArticulation } from '../shared/drum-sample-orchestration.js?v=20261010-ride-tip-1';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -9,6 +12,16 @@ const SETTINGS_KEY = 'drum-groove-explorer-settings-v1';
 const VIEW_KEY = 'drum-groove-explorer-view-v1';
 const SCENE_SCHEMA = 4;
 const sceneIds = ['verse-1', 'verse-2', 'chorus-1', 'chorus-2', 'bridge-1', 'bridge-2'];
+const sampleLibrary = new DrumSampleLibrary(DRUM_SAMPLE_CATALOG_URL);
+const sampleKitByTrack = {
+  cr1: KITS.crashBow, ride: KITS.rideTip, ph: KITS.pedalHiHatChick,
+  ht: KITS.highTomCenter, mt: KITS.midTomCenter, ft: KITS.floorTomCenter,
+  sn: 'ludwig-black-beauty-snare-center', bd: KITS.kickCenter
+};
+let preparedSampleKits = new Map();
+let samplePreparation = 0;
+let playbackRequest = 0;
+let closedHatStroke = 0;
 
 const instruments = [
   { id: 'cr2', label: 'Crash 2', key: 'c/6/X2', family: 'cymbal', midi: 57, pan: .55, states: ['off', 'hit', 'accent'] },
@@ -1510,6 +1523,63 @@ function ensureAudio() {
   return audioContext.resume();
 }
 
+function instrumentStrength(state, range) {
+  return state === 'accent' ? 1 + range * 2
+    : state === 'ghost' ? Math.max(.12, 1 - range * .82)
+      : state === 'bark' ? 1 + range * .55 : 1;
+}
+
+async function prepareDrumSamples() {
+  const request = ++samplePreparation;
+  const range = Number(refs.dynamicRange.value) / 100;
+  const velocities = states => Object.fromEntries(states.map(state =>
+    [state, velocityFromStrength(instrumentStrength(state, range))]));
+  // Live fills and scene changes can introduce hits not in the starting groove.
+  // Warm only the velocity layers these playable articulations can use.
+  const entries = instruments.filter(instrument => sampleKitByTrack[instrument.id]).map(instrument => [
+    sampleKitByTrack[instrument.id], velocities(instrument.states.filter(state =>
+      ['hit', 'chick', 'ghost', 'accent'].includes(state)))
+  ]);
+  entries.push(
+    [KITS.closedHiHatEdge, velocities(['closed', 'accent'])],
+    [KITS.closedHiHatTip, velocities(['closed', 'accent'])],
+    [KITS.openHiHatTip, velocities(['open', 'bark'])]
+  );
+  const results = await Promise.allSettled(entries.map(async ([id, byState]) => {
+    const kit = await sampleLibrary.getKit({ kitId: id });
+    await kit.prepare(audioContext, Object.values(byState));
+    return [id, { kit, byState }];
+  }));
+  if (request === samplePreparation) {
+    for (const result of results) {
+      if (result.status === 'fulfilled') preparedSampleKits.set(...result.value);
+    }
+    if (results.some(result => result.status === 'rejected')) {
+      refs.status.textContent = 'Some drum samples could not load; using built-in sounds where needed.';
+    }
+  }
+}
+
+function scheduleDrumSample(instrument, state, time) {
+  let id = sampleKitByTrack[instrument.id];
+  if (instrument.id === 'hh') {
+    id = state === 'open' || state === 'bark' ? KITS.openHiHatTip
+      : alternatingClosedHiHatArticulation(closedHatStroke++) === 'closed-edge'
+        ? KITS.closedHiHatEdge : KITS.closedHiHatTip;
+  }
+  const prepared = preparedSampleKits.get(id);
+  const velocity = prepared?.byState[state];
+  if (!velocity) return false;
+  const source = prepared.kit.schedule(audioContext, { velocity, time, pan: instrument.pan, destination: masterGain });
+  if (!source) return false;
+  scheduledNodes.push(source);
+  source.addEventListener('ended', () => {
+    const index = scheduledNodes.indexOf(source);
+    if (index !== -1) scheduledNodes.splice(index, 1);
+  }, { once: true });
+  return true;
+}
+
 function outputNode(time, duration, volume, pan = 0) {
   const gain = audioContext.createGain();
   gain.gain.setValueAtTime(Math.max(.0001, volume), time);
@@ -1596,10 +1666,9 @@ function scheduleInstrument(instrument, state, time) {
   const range = Number(refs.dynamicRange.value) / 100;
   const human = Number(refs.humanization.value) / 100;
   const velocityJitter = 1 + (Math.random() - .5) * human * .38;
-  const strength = (state === 'accent' ? 1 + range * 2
-    : state === 'ghost' ? Math.max(.12, 1 - range * .82)
-      : state === 'bark' ? 1 + range * .55 : 1) * velocityJitter;
+  const strength = instrumentStrength(state, range) * velocityJitter;
   scheduleMidiInstrument(instrument, state, time, strength);
+  if (scheduleDrumSample(instrument, state, time)) return;
   const pan = instrument.pan;
   switch (instrument.family) {
     case 'kick': oscillator('sine', 145, time, .2, .55 * strength, pan, 48); break;
@@ -1728,11 +1797,19 @@ function scheduler() {
 
 async function startPlayback() {
   stopPlayback();
+  const request = playbackRequest;
+  refs.play.dataset.loading = 'true';
+  refs.play.textContent = 'Loading…';
   await ensureAudio();
+  if (request !== playbackRequest) return;
+  await prepareDrumSamples();
+  if (request !== playbackRequest) return;
+  delete refs.play.dataset.loading;
   // Schedule ahead from the first stroke so initialization never stretches the first loop.
   nextStep = 0;
   nextStepTime = audioContext.currentTime + .09;
   scheduledStepCount = 0;
+  closedHatStroke = 0;
   sceneBar = 1;
   totalBarsStarted = 1;
   playing = true;
@@ -1746,6 +1823,8 @@ async function startPlayback() {
 }
 
 function stopPlayback() {
+  playbackRequest += 1;
+  delete refs.play.dataset.loading;
   const wasPlaying = playing;
   playing = false;
   scheduledStepCount = 0;
@@ -1798,7 +1877,7 @@ refs.grid.addEventListener('click', event => {
   updateAll();
 });
 
-refs.play.addEventListener('click', () => playing ? stopPlayback() : startPlayback().catch(error => {
+refs.play.addEventListener('click', () => playing || refs.play.dataset.loading ? stopPlayback() : startPlayback().catch(error => {
   stopPlayback(); refs.status.textContent = `Audio error: ${error.message || error}`;
 }));
 refs.mute.addEventListener('click', () => {
@@ -1951,6 +2030,9 @@ controlKeys.filter(key => refs[key]?.type === 'range').forEach(key => refs[key].
   window.clearTimeout(generationTimer);
   generationTimer = window.setTimeout(generatePattern, 120);
 }));
+refs.dynamicRange.addEventListener('change', () => {
+  if (playing) void prepareDrumSamples();
+});
 for (const ref of [refs.timekeeper, refs.period, refs.phraseContour, refs.backbeat]) ref.addEventListener('change', generatePattern);
 refs.preset.addEventListener('change', () => applyPresetSelection());
 refs.resetEverything.addEventListener('click', resetEverything);

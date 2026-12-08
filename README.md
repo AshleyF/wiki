@@ -7,10 +7,12 @@ A dependency-free, client-rendered wiki for GitHub Pages. Content lives in plain
 Browsers usually block `fetch()` from pages opened directly with `file://`, so serve the folder over HTTP:
 
 ```sh
-python3 -m http.server 8000
+python3 scripts/serve-wiki.py 8000
 ```
 
 Then open `http://localhost:8000`.
+
+The local server serves AAC `.m4a` drum assets as `audio/mp4`, regardless of the operating system's MIME table. Wiki drum blocks, Rhythm Explorer, and the Triplet Vocabulary Trainer use the same generated AAC catalog at `projects/rhythm-explorer/assets/drums-aac/library.json`. Keep the generated tree intact when replacing it. The previous WAV catalog remains in `assets/drums/` for comparison and rollback.
 
 Standalone tools live under `projects/`. The piano tools include the timed reading trainer at `projects/piano/` and the endless letter, grand-staff, and ear-training flashcards at `projects/piano-flashcards/`.
 

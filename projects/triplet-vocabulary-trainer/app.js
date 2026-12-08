@@ -3,6 +3,7 @@ import { DRUM_HIDDEN_TRIPLET_SPELLINGS, addDrumStepElement, renderedDrumStems, r
 import { renderReducedTripletSequence } from '../rhythm-explorer/reduced-triplet-renderer.js?v=20261111-middle-stem-3';
 import { boostedAudioOutput } from '../shared/audio-output.js?v=20260910-2';
 import { createScreenWakeLock } from '../shared/screen-wake-lock.js?v=20260911-1';
+import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
 import { FIXED_DRUM_SAMPLE_KIT_IDS, alternatingClosedHiHatArticulation, closedHiHatMidiNote } from '../shared/drum-sample-orchestration.js?v=20261010-ride-tip-1';
 import { EXTENDED_PATTERNS, TRIPLET_MASKS, calibratedVisualTime, calibrationOffsetSeconds, choosePatternAvoiding, commitPracticeMisses, consistentCalibrationOffset, createPracticeScore, expirePracticeHits, expirePracticeTargets, fatBeatsVelocityProfile, formatPracticeDuration, midiPracticeHitAccepted, nextCardStartEvent, practiceAccuracy, practiceTimingWindows, practiceTouchExceededThreshold, randomChoiceWithEmphasis, randomExtendedPatternPair, randomTripletMasks, recoveryHitTarget, recoveryPulseRoles, rideCompingTimekeeper, rideCompingVelocityProfile, rolesForExtendedBar, rolesForFatBeats, rolesForKickVocabulary, rolesForKickVocabulary12, rolesForKickPolyrhythm, kickVocabularyBreakBar, rolesForKickVocabulary2, rolesForRideVocabulary, rolesForTripletMasks, scorePracticeTap, systematicPatternCombinations, systematicPatternStep, trainerEventPosition, trainerPlaybackPlan, trainerResumeEventNumber, tripletMasksForRoles, updateAuditionQueue, usesMidTomVocabularyMelody, vanishCoveredSteps } from './trainer-core.js?v=20261116-mid-tom-vocabulary-1';
 
@@ -15,7 +16,7 @@ const $ = selector => document.querySelector(selector);
 const cards = [...document.querySelectorAll('.melody-card')];
 const selectors = cards.map(card => card.querySelector('.card-pattern-first'));
 const extendedSecondSelectors = cards.map(card => card.querySelector('.card-pattern-second'));
-const sampleLibrary = new DrumSampleLibrary('../rhythm-explorer/assets/drums/library.json');
+const sampleLibrary = new DrumSampleLibrary(DRUM_SAMPLE_CATALOG_URL);
 const DEFAULT_SAMPLE_KIT_ID = 'ludwig-black-beauty-snare-center';
 const ENABLED_MELODIES_KEY = 'triplet-vocabulary-enabled-melodies';
 const ENABLED_TRIPLETS_KEY = 'triplet-vocabulary-enabled-triplets';

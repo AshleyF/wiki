@@ -1,0 +1,152 @@
+{
+  "schema": "drum-sample-library/1",
+  "library_id": "superior-drummer-local-captures",
+  "drums": [
+    {
+      "instrument": "cymbal",
+      "manufacturer": null,
+      "model": null,
+      "articulations": [
+        {
+          "name": "crash-bow",
+          "midi_note": 49,
+          "kit_id": "crash-cymbal-bow",
+          "manifest": "cymbals/crash/bow/kit.json"
+        },
+        {
+          "name": "crash-choke",
+          "midi_note": 50,
+          "kit_id": "crash-cymbal-choke",
+          "manifest": "cymbals/crash/choke/kit.json"
+        },
+        {
+          "name": "ride-tip",
+          "midi_note": 51,
+          "kit_id": "ride-tip",
+          "manifest": "cymbals/ride/tip/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "hi-hat",
+      "manufacturer": null,
+      "model": null,
+      "articulations": [
+        {
+          "name": "closed-edge",
+          "midi_note": 22,
+          "kit_id": "superior-drummer-current-hihat-closed-edge",
+          "manifest": "hi-hats/superior-drummer-current/closed-edge/kit.json"
+        },
+        {
+          "name": "closed-tip",
+          "midi_note": 42,
+          "kit_id": "superior-drummer-current-hihat-closed-tip",
+          "manifest": "hi-hats/superior-drummer-current/closed-tip/kit.json"
+        },
+        {
+          "name": "open-tip",
+          "midi_note": 46,
+          "kit_id": "superior-drummer-current-hihat-open-tip",
+          "manifest": "hi-hats/superior-drummer-current/open-tip/kit.json"
+        },
+        {
+          "name": "pedal-chick",
+          "midi_note": 44,
+          "kit_id": "superior-drummer-current-hihat-pedal-chick",
+          "manifest": "hi-hats/superior-drummer-current/pedal-chick/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "kick",
+      "manufacturer": null,
+      "model": null,
+      "articulations": [
+        {
+          "name": "center",
+          "midi_note": 36,
+          "kit_id": "superior-drummer-current-kick-center",
+          "manifest": "kicks/superior-drummer-current/center/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "practice-pad",
+      "manufacturer": "Evans",
+      "model": "Practice Pad",
+      "articulations": [
+        {
+          "name": "center",
+          "midi_note": 38,
+          "kit_id": "evans-practice-pad-center",
+          "manifest": "practice-pads/evans/center/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "snare",
+      "manufacturer": "Gretsch",
+      "model": "Solid Aluminum",
+      "articulations": [
+        {
+          "name": "center",
+          "midi_note": 38,
+          "kit_id": "gretsch-solid-aluminum-snare-center",
+          "manifest": "snares/gretsch-solid-aluminum/center/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "snare",
+      "manufacturer": "Ludwig",
+      "model": "Black Beauty",
+      "articulations": [
+        {
+          "name": "center",
+          "midi_note": 38,
+          "kit_id": "ludwig-black-beauty-snare-center",
+          "manifest": "snares/ludwig-black-beauty/center/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "snare",
+      "manufacturer": "Slingerland",
+      "model": "Radio King 50s",
+      "articulations": [
+        {
+          "name": "center",
+          "midi_note": 38,
+          "kit_id": "slingerland-radio-king-50s-snare-center",
+          "manifest": "snares/slingerland-radio-king-50s/center/kit.json"
+        }
+      ]
+    },
+    {
+      "instrument": "tom",
+      "manufacturer": null,
+      "model": null,
+      "articulations": [
+        {
+          "name": "floor-center",
+          "midi_note": 43,
+          "kit_id": "floor-tom-center",
+          "manifest": "toms/floor/center/kit.json"
+        },
+        {
+          "name": "high-center",
+          "midi_note": 48,
+          "kit_id": "high-tom-center",
+          "manifest": "toms/high/center/kit.json"
+        },
+        {
+          "name": "mid-center",
+          "midi_note": 47,
+          "kit_id": "mid-tom-center",
+          "manifest": "toms/mid/center/kit.json"
+        }
+      ]
+    }
+  ]
+}
