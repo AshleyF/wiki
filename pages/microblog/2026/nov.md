@@ -1,5 +1,7 @@
 # NOV 2026
 
+Mine and my mom's birthdays. Trevor passed away... Shuttled stuff to Astoria. Eva Schnider holocaust talk. Stock market mini-crash. Thankgiving. Sold our Idaho land. Began working on RetroRPN.
+
 ## 01 NOV 2026 Sun - Toys
 
 I spent the day playing with the MPK mini IV, trying all the software that comes with it and controlling it myself. By reverse engineering their website, we (Grok and I) could tell that it takes SysEx commands to control the LED colors behind the pad, reset the infinite knobs, and display ASCII text on the screen. I made a little demo to cycle rainbow colors and to do a "KITT car"-style light bar.
@@ -145,55 +147,41 @@ Tracey went shopping all morning into the afternoon, and all I did was the watch
 
 We sold the land in Idaho! Amy called saying the guy was making a new offer for $150K (previously $120K). We simply didn't anwser the other one and waited for him to go get a loan. We countered with $165 and he accepted it. Great! Now we have money to live without selling stock.
 
-```text
-      1e&a2e&a1e&a2e&a
-Snare ..&..e..1..a..&.
-Kick  *..**..**..**..*
+Practicing these bosa nova groovs:
 
-      1e&a2e&a1e&a2e&a
-Snare .e.a.e..1.&.2.&.
-Kick  *..**..**..**..*
+```drums
+tempo 100
+meter 4/4
+division 16
+sn: . . x . . x . . x . . x . . x . 
+bd: x . . x x . . x x . . x x . . x
 ```
+
+```drums
+tempo 100
+meter 4/4
+division 16
+sn: . x . x . x . . x . x . x . x . 
+bd: x . . x x . . x x . . x x . . x
+```
+
 
 ## 26 NOV 2026 Thu - Thanksgiving #1
 
-Original Theater Popcorn
-White Cheddar Popcorn
+Tracey popped popcorn ("Original Theater" and "White Cheddar"). I made gift tags and labels for the popcorn in caligraphy in Procreate on the iPad. We went to my parent's for Thanksgiving. Tons of people. Tons of food. It was very nice. My brother wasn't there, but everyone else (and their dogs) made it.
 
-## 27 NOV 2026 Fri - 
+## 27 NOV 2026 Fri - Lazy #1
 
+We needed a break after all the "peopling" yesterday. Tracey prepared food for tomorrow.
 
 ## 28 NOV 2026 Sat - Thankgiving #2
 
+Chelsea and family came over for Thanksgiving #2. Everyone enjoyed.
 
-## 29 NOV 2026 Sun - Lazy
-The Score
-## 30 NOV 2026 Mon - 
+## 29 NOV 2026 Sun - Lazy #2
 
-Tracey shopping. Drumming. RetroRPN.
-Alan Kay interview.
+We needed another break after peopling yesterday. I worked on the RetroRPN app. We watched The Score in the evening.
 
-## 01 DEC 2026 Tue -
+## 30 NOV 2026 Mon - Shopping
 
-Apple store. Pizza. Kuni's
-
-## 02 DEC 2026 Wed - RetroRPN 2.0
-
-Movie Dustin as mobster Billy Bathgate
-
-## 03 DEC 2026 Thu - Wrapping
-
-Wrapping
-DiDahDit apps
-
-## 04 DEC 2026 Fri - Seattle
-
-Driving
-
-## 05 DEC 2026 Sat - Kids!
-
-## 06 DEC 2026 Sun - Home
-
-## 07 DEC 2026 Mon - Calvin
-
-## 08 DEC 2026 Tue - 
+Tracey went shopping shopping. I drummed and worked on RetroRPN and watched an Alan Kay interview. Continuing our Hoffman kick, we watched Kramer vs. Kramer.

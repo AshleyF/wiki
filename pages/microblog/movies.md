@@ -1,5 +1,14 @@
 # Movies
 
+## American History X (06 DEC 2026)
+
+## Billy Bathgate (02 DEC 2026)
+
+## Kramer vs. Kramer (30 NOV 2026)
+
+## The Score (29 NOV 2026)
+
+
 ## Tootsie (21 NOV 2026)
 
 Continuing our Dustin Hoffman kick. A pretty great movie, one of Tracey's favorites. It's yet another of these movies about acting. It's like software engineers making software for engineers. They love it. Actors love to make movies about acting. Hoffman did a great job.
