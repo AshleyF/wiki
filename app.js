@@ -3,7 +3,7 @@ import { FIXED_DRUM_SAMPLE_KIT_IDS, alternatingClosedHiHatArticulation, closedHi
 import { DRUM_HIDDEN_TRIPLET_SPELLINGS, addDrumStepElement, classifySingleInstrumentNotation, extendHiddenTripletBracket, renderedDrumStems, renderedStemForNote, singleLineDrumKey, singleLineDrumStaveOptions } from './projects/rhythm-explorer/drum-notation-core.js?v=20261111-middle-stem-3';
 import { renderReducedTripletSequence } from './projects/rhythm-explorer/reduced-triplet-renderer.js?v=20261111-middle-stem-3';
 import { midiName, midiToVexKey, samePitchSet, vexAccidentalForKey } from './projects/piano/trainer-core.js?v=20260903-wiki-score';
-import { boostedAudioOutput } from './projects/shared/audio-output.js?v=20260910-2';
+import { boostedAudioOutput, requestMediaPlaybackSession } from './projects/shared/audio-output.js?v=20261208-media-session';
 import { renderInlineMarkdown } from './markdown-inline.js?v=20261001-balanced-links';
 import { renderMarkdownTable } from './markdown-table.js?v=20261020-1';
 import { highlightLisp } from './lisp-highlighter.js?v=20261007-lisp-1';
@@ -606,6 +606,7 @@ async function playAbcBlock(block) {
     throw new Error('This browser does not support Web Audio.');
   }
 
+  requestMediaPlaybackSession();
   if (!abcAudioContext) {
     abcAudioContext = new AudioContextConstructor();
   }
@@ -993,6 +994,7 @@ async function playPianoScoreBlock(block) {
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) throw new Error('This browser does not support Web Audio.');
   if (!block.pianoScore) throw new Error('This score did not render.');
+  if (!pianoScoreMidiOutputId) requestMediaPlaybackSession();
   if (!pianoScoreAudioContext) pianoScoreAudioContext = new AudioContextConstructor();
   if (pianoScoreAudioContext.state === 'suspended') await pianoScoreAudioContext.resume();
   if (pianoScoreMidiOutputId) await preparePianoScoreMidi();
@@ -2870,6 +2872,7 @@ function scheduleDrumPattern(block, pattern, startTime, stepDuration) {
 async function playDrumBlock(block) {
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) throw new Error('This browser does not support Web Audio.');
+  if (!drumMidiOutputId) requestMediaPlaybackSession();
   if (!drumAudioContext) drumAudioContext = new AudioContextConstructor();
   if (drumAudioContext.state === 'suspended') await drumAudioContext.resume();
   block.drumMidiOutput = drumMidiOutputId ? await prepareDrumMidi() : null;
@@ -3070,6 +3073,7 @@ content.addEventListener('click', async (event) => {
   setStrudelButton(block, 'loading');
 
   try {
+    requestMediaPlaybackSession();
     await prepareStrudel();
 
     stopAbcBlocks();

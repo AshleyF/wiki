@@ -9,6 +9,7 @@
   import { DrumSampleLibrary } from './drum-sample-kit.js';
   import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
   import { FIXED_DRUM_SAMPLE_KIT_IDS as KITS } from '../shared/drum-sample-orchestration.js';
+  import { requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
 
   const results = document.querySelector('#results');
   const listen = document.querySelector('#listen');
@@ -85,6 +86,7 @@
     ].join('\n');
     listen.disabled = false;
     listen.addEventListener('click', async () => {
+      requestMediaPlaybackSession();
       const context = new AudioContext();
       await context.resume();
       const mono = context.createBuffer(1, compressed.length, compressed.sampleRate);

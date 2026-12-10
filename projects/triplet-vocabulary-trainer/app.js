@@ -1,7 +1,7 @@
 import { DrumSampleLibrary, pushOrderedVelocities } from '../rhythm-explorer/drum-sample-kit.js?v=20261005-metadata-no-store-1';
 import { DRUM_HIDDEN_TRIPLET_SPELLINGS, addDrumStepElement, renderedDrumStems, renderedStemForNote, renderedTupletBracketCenter, translateDrumNoteStemToX } from '../rhythm-explorer/drum-notation-core.js?v=20261111-middle-stem-3';
 import { renderReducedTripletSequence } from '../rhythm-explorer/reduced-triplet-renderer.js?v=20261111-middle-stem-3';
-import { boostedAudioOutput } from '../shared/audio-output.js?v=20260910-2';
+import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
 import { createScreenWakeLock } from '../shared/screen-wake-lock.js?v=20260911-1';
 import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
 import { FIXED_DRUM_SAMPLE_KIT_IDS, alternatingClosedHiHatArticulation, closedHiHatMidiNote } from '../shared/drum-sample-orchestration.js?v=20261010-ride-tip-1';
@@ -1887,6 +1887,7 @@ async function prepareVocabularyMidTomSamples(normalVelocity) {
   }
 }
 async function prepareAudio() {
+  if (!midiOutput) requestMediaPlaybackSession();
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) throw new Error('Web Audio is unavailable in this browser.');
   audioContext ||= new AudioContextClass({ latencyHint:'interactive' });
@@ -2149,6 +2150,7 @@ async function startCalibration() {
   cancelCalibrationRun();
   if (playing) stop();
   try {
+    requestMediaPlaybackSession();
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) throw new Error('Web Audio is unavailable in this browser.');
     audioContext ||= new AudioContextClass({ latencyHint:'interactive' });

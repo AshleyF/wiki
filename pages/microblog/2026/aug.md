@@ -1,4 +1,4 @@
-# AUG 2026 - Jaws, Fires, Flux, Piano, Redmond/Sequim, Cubing, Grandma
+# AUG 2026
 
 Jaws is packing up and moving to Oregon. We had big fires in Spokane and just north of us. Almost 1,000 homes were burned to the ground! I spent some days playing with my friend Graham's "Flux" app and making my own drum machine prototypes. We got a piano delivered to the house! Tracey is going to take lessons and learn to play. We went to Redmond and Sequim and visited friends (Greg, Graham, Fred), kids and Tracey's mom. I stayed in Greg's mom's place. I went to a cubing competition. I spent a day watching Grandma and looking at wild turkeys with her for an hour+.
 

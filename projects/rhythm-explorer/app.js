@@ -1,5 +1,5 @@
 import { compileRhythmSource, serializeRhythmPattern } from './rhythm-language.js';
-import { boostedAudioOutput } from '../shared/audio-output.js?v=20260910-2';
+import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
 import { DrumSampleLibrary, velocityFromStrength } from './drum-sample-kit.js';
 import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
 import { FIXED_DRUM_SAMPLE_KIT_IDS as KITS, alternatingClosedHiHatArticulation } from '../shared/drum-sample-orchestration.js?v=20261010-ride-tip-1';
@@ -1511,6 +1511,7 @@ async function enableMidi() {
 }
 
 function ensureAudio() {
+  requestMediaPlaybackSession();
   if (!audioContext) {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
     masterGain = audioContext.createGain();

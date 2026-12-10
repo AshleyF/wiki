@@ -1,4 +1,4 @@
-# JUL 2026 - Retired, Vegas, Drum Room, Cubing, ...
+# JUL 2026
 
 Including the last couple of days in June, I retired from Microsoft and immediately spent a couple of weeks in Vegas. I finished the drum room up and have been consistently drumming, cubing, and reading, with some sporadic exercising, roasting, and working on side projects. I plan to make exercise more consistent (at least 2 km on the treadmill + sit-ups & push-ups) and I'll keep roasting enough to cover our coffee consumption (about 5 kilos per month!). I've been reading quite a bit since being back from Vegas. I've read a couple of books and am almost done with a third. Meanwhile, my friend Graham has built a valuable piece of music software that he plans to sell. I'm comfortable with not producing anything of value. It's fine, I'm done with worrying about that.
 

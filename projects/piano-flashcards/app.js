@@ -1,6 +1,6 @@
 import { LETTER_NOTES, NOTE_RANGES, PIANO_NOTES, accuracy, addRandomNotes, chooseNextNote, letterPrompt, normalizeSelectedNotes, notesForSettings, removeRandomNotes, spreadSample } from './flashcard-core.js?v=20260911-note-focus-1';
 import { midiName, midiToVexKey, vexAccidentalForKey } from '../piano/trainer-core.js?v=20260827-accidentals-1';
-import { boostedAudioOutput } from '../shared/audio-output.js?v=20260910-2';
+import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
 import { createScreenWakeLock } from '../shared/screen-wake-lock.js?v=20260911-1';
 
 const KEYBOARD_FIRST_NOTE = 21;
@@ -382,6 +382,7 @@ function midiOutputNote(note, velocity = 92, duration = 650) {
 }
 
 async function synthesizeNote(note, duration = 700) {
+  requestMediaPlaybackSession();
   audioContext ||= new AudioContext();
   await audioContext.resume();
   const now = audioContext.currentTime;
@@ -424,6 +425,7 @@ function midiHeldNote(note, velocity = 92) {
 }
 
 async function synthesizeHeldNote(note) {
+  requestMediaPlaybackSession();
   audioContext ||= new AudioContext();
   await audioContext.resume();
   const now = audioContext.currentTime;

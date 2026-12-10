@@ -7,7 +7,7 @@ import {
   snapRangeValue,
   trackTimingOffsetSeconds
 } from './euclidean-core.js';
-import { boostedAudioOutput } from '../shared/audio-output.js?v=20260910-2';
+import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
 import { INSTRUMENTS, instrumentGroups } from './instrument-catalog.js';
 
 const STORAGE_KEY = 'euclidean-rhythm-explorer-state-v2';
@@ -722,6 +722,7 @@ function scheduler() {
 
 async function start() {
   if (playing) return;
+  if (!midiOutput) requestMediaPlaybackSession();
   audioContext ||= new AudioContext();
   await audioContext.resume();
   if (!masterGain) {
