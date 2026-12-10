@@ -67,6 +67,8 @@ Long-running MIDI practice tools share `projects/shared/screen-wake-lock.js`. It
 
 For intentional browser audio, call `requestMediaPlaybackSession()` from `projects/shared/audio-output.js` before starting or resuming Web Audio. It requests media playback on browsers that expose the Audio Session API, allowing audible playback on iPhones in Silent Mode. Don't request it for microphone input or MIDI-only playback; leave unsupported browsers on their existing path.
 
+On the next explicit playback after backgrounding, the shared helper reasserts the media category and `recoverPlaybackContext()` replaces stale site-owned audio contexts, even if WebKit still reports them as running. Reconnect nodes that belong to the old context; decoded drum buffers can still be reused. Don't start playback on a visibility event.
+
 The iPhone Triplet Trainer target lives in `ios/TripletTrainer.xcodeproj`. Its build bundles the canonical trainer and shared modules rather than maintaining an iOS copy of the rhythm logic. Native code adapts bundled asset serving, CoreMIDI, and screen wake; VexFlow's iOS copy must stay at the same pinned version as the web trainer. Keep the GitHub Pages site independent of the Xcode build.
 
 Prefer one shared implementation whenever two pages or tools are intended to render, play, or behave the same way. Before recreating a renderer, control, scheduler, parser, or interaction in a standalone project, search the repository for an existing implementation that can be extracted into a DOM-independent module or otherwise reused. A shared dependency is preferable to silently divergent copies when the product requirement is parity.

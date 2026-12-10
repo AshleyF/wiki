@@ -7,7 +7,7 @@ import {
   snapRangeValue,
   trackTimingOffsetSeconds
 } from './euclidean-core.js';
-import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
+import { boostedAudioOutput, recoverPlaybackContext, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261210-audio-recovery';
 import { INSTRUMENTS, instrumentGroups } from './instrument-catalog.js';
 
 const STORAGE_KEY = 'euclidean-rhythm-explorer-state-v2';
@@ -91,6 +91,7 @@ let masterGain = null;
 let activeAudioNodes = new Set();
 let schedulerTimer = 0;
 let playing = false;
+let playbackRequest = 0;
 let nextStep = 0;
 let nextStepTime = 0;
 let visualTimers = new Set();
@@ -722,9 +723,13 @@ function scheduler() {
 
 async function start() {
   if (playing) return;
+  const request = ++playbackRequest;
   if (!midiOutput) requestMediaPlaybackSession();
-  audioContext ||= new AudioContext();
+  const context = recoverPlaybackContext(audioContext, () => new AudioContext());
+  if (context !== audioContext) masterGain = null;
+  audioContext = context;
   await audioContext.resume();
+  if (request !== playbackRequest) return;
   if (!masterGain) {
     masterGain = audioContext.createGain();
     masterGain.connect(boostedAudioOutput(audioContext));
@@ -741,6 +746,7 @@ async function start() {
 }
 
 function stop() {
+  playbackRequest++;
   playing = false;
   clearInterval(schedulerTimer);
   schedulerTimer = 0;
@@ -768,6 +774,9 @@ elements.mute.addEventListener('click', () => {
 });
 
 window.addEventListener('pagehide', stop);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stop();
+});
 
 initializeControls();
 renderTracks();

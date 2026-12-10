@@ -1,5 +1,5 @@
 import { classifyAttempt, classifyMidiPress, cursorXAtTimeline, heldPressReady, midiName, midiToVexKey, samePitchSet, vexAccidentalForKey } from './trainer-core.js?v=20260827-accidentals-1';
-import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
+import { boostedAudioOutput, recoverPlaybackContext, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261210-audio-recovery';
 import { createScreenWakeLock } from '../shared/screen-wake-lock.js?v=20260911-1';
 
 const MIDI_INPUT_KEY = 'piano-reading-trainer-midi-input';
@@ -446,7 +446,7 @@ function handleInput(played, velocity = 100, { midi = false } = {}) {
 
 async function playKeyboardNote(midi) {
   requestMediaPlaybackSession();
-  keyboardAudioContext ||= new AudioContext();
+  keyboardAudioContext = recoverPlaybackContext(keyboardAudioContext, () => new AudioContext());
   await keyboardAudioContext.resume();
   const now = keyboardAudioContext.currentTime;
   const frequency = 440 * 2 ** ((midi - 69) / 12);

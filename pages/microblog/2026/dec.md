@@ -30,4 +30,8 @@ I went to lunch with Calvin. This is our last lunch until next year! I'll have t
 
 ## 08 DEC 2026 Tue - Signing
 
-We went into Coeur d'Alene to sign for the property sale and dropped Tracey's car off to be serviced (tire rotation, air filter, camera cleaning). We went to a great bakery for lunch (Back Pocket Bakery).
+We went into Coeur d'Alene to sign for the property sale and dropped Tracey's car off to be serviced (tire rotation, air filter, camera cleaning). We went to a great bakery for lunch (Back Pocket Bakery). ❤️
+
+## 09 DEC 2026 Wed - Sushi
+
+We went into town to do some errands and went to Izumi Sushi. Yum! I drummed and recorded a piece of my progress video for my JP Bouvet mentor and worked on a 16-segment display for RetroRPN (a customer's idea) until 02:00.

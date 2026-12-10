@@ -1,5 +1,5 @@
 import { compileRhythmSource, serializeRhythmPattern } from './rhythm-language.js';
-import { boostedAudioOutput, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261208-media-session';
+import { boostedAudioOutput, recoverPlaybackContext, requestMediaPlaybackSession } from '../shared/audio-output.js?v=20261210-audio-recovery';
 import { DrumSampleLibrary, velocityFromStrength } from './drum-sample-kit.js';
 import { DRUM_SAMPLE_CATALOG_URL } from '../shared/drum-sample-catalog.js';
 import { FIXED_DRUM_SAMPLE_KIT_IDS as KITS, alternatingClosedHiHatArticulation } from '../shared/drum-sample-orchestration.js?v=20261010-ride-tip-1';
@@ -1512,8 +1512,9 @@ async function enableMidi() {
 
 function ensureAudio() {
   requestMediaPlaybackSession();
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const context = recoverPlaybackContext(audioContext, () => new (window.AudioContext || window.webkitAudioContext)());
+  if (context !== audioContext) {
+    audioContext = context;
     masterGain = audioContext.createGain();
     masterGain.connect(boostedAudioOutput(audioContext));
     noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate * 2, audioContext.sampleRate);
@@ -2041,6 +2042,9 @@ refs.theme.addEventListener('click', () => setTheme(document.documentElement.dat
 viewButtons.forEach(button => button.addEventListener('click', () => selectView(button.dataset.view)));
 window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(renderNotation, 150); });
 window.addEventListener('pagehide', stopPlayback);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && (playing || refs.play.dataset.loading)) stopPlayback();
+});
 
 loadState();
 enforcePresetOstinato();
